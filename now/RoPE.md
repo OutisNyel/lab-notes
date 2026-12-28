@@ -34,7 +34,7 @@ $\text{base}$ is a large number, which is **500k** in MSA2 and is **10k** in ReF
 ---
 
 ## II Effect
-记旋转后的 $Q,K$ 为 $Q',K'$。下式省略 Attention 得分的缩放因子 $1/\sqrt{D}$。
+记旋转后的 $Q,K$ 为 $Q',K'$。
 
 $$
 \begin{aligned}
