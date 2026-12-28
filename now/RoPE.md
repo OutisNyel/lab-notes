@@ -4,82 +4,80 @@ From RoFormer(2021) [[Paper]][rope-paper] [[arXiv]][rope-arxiv]
 [rope-paper]: https://www.sciencedirect.com/science/article/pii/S0925231223011864
 [rope-arxiv]: https://arxiv.org/abs/2104.09864
 
-Key Formula:
 
-$$
-Q'_m = R_m Q_m ,\, K'_n = R_n K_n .
-$$
-Where $Q$ and $K$ are **Query** and **Key** of $Attention(.)$;
-$m$ is the **positon** of the sequence, i.e. $Q_m$ is the m-th of the $Q$;
-$R$ is the **Rotation Matrix**, whose formula is:
-$$
-R_m=
-\begin{bmatrix}
-\cos(m\theta) & -\sin(m\theta)\\
-\sin(m\theta) & \cos(m\theta)
-\end{bmatrix}.
-$$
-Where $\theta$ is a **constant**.
+## I Formulation:
+`RoPE(Q)` as an example:
 
-$$
-\theta = {base}^{-\frac{2i}{d}}
-$$
-
-
----
-
-$$
-{Q'_m}^\top K'_n
-=Q_m^\top R_{n-m}K_n
-$$
----
-
-$$
-R Q = \mathrm{concat}(R {[q_i, q_{i+1}]}^T)
-$$
-**把 Q 按每两个维度一组拆开，分别旋转。**
-
-假设某个 token 的一个 Query Head 为 8 维：
-
-$$
-q=[q_0,q_1,q_2,q_3,q_4,q_5,q_6,q_7]^\top
-$$
-
-拆成 4 组，每组乘一个 \(2\times2\) 旋转矩阵：
-
+Make $Q \in \mathbb{R}^{S \times D}$
 $$
 \begin{aligned}
-[q'_0,q'_1]^\top&=R(m\theta_0)[q_0,q_1]^\top\\
-[q'_2,q'_3]^\top&=R(m\theta_1)[q_2,q_3]^\top\\
-[q'_4,q'_5]^\top&=R(m\theta_2)[q_4,q_5]^\top\\
-[q'_6,q'_7]^\top&=R(m\theta_3)[q_6,q_7]^\top
+\operatorname{RoPE}(Q) & = \bigoplus_{m=0}^{S-1} \underbrace{R_m}_{D\times D}\underbrace{q_m}_{D\times 1} \\
+& = \bigoplus_{m=0}^{S-1} \bigoplus_{i=0}^{\frac{D}{2}-1} R_{m, i} \begin{bmatrix} q_{m,2i} \\ q_{m,2i+1} \end{bmatrix}
 \end{aligned}
 $$
 
-等价于构造一个 **Block Diagonal Matrix（分块对角矩阵）**：
-
 $$
-\underbrace{
+R_{m,i}=
 \begin{bmatrix}
-R(m\theta_0)&0&0&0\\
-0&R(m\theta_1)&0&0\\
-0&0&R(m\theta_2)&0\\
-0&0&0&R(m\theta_3)
-\end{bmatrix}
-}_{8\times8}
-\underbrace{\begin{bmatrix}
-q_0\\q_1\\q_2\\q_3\\q_4\\q_5\\q_6\\q_7
-\end{bmatrix}}_{8\times1}
+\cos(m{\theta}_i) & -\sin(m{\theta}_i)\\
+\sin(m{\theta}_i) & \cos(m{\theta}_i)
+\end{bmatrix}.
+$$
+$$
+{\theta}_i = \text{base}^{-\frac{2i}{D}}
 $$
 
-**实际实现直接逐对计算，不需要构造这个大矩阵。**
+$\text{base}$ is a large number, which is **500k** in MSA2 and is **10k** in ReFormer.
+![](../img/rotation-theta.png)
 
-对于 **MSA2 Index Branch**，每个 Q Head 有 128 维：
+---
+---
 
-- 64 维参与 RoPE，组成 32 个二维平面。
-- 另外 64 维保持不变。
+## II Effect
+Make `RoPE(X)` $X'$
 
-最终输出仍然是 128 维。
+$$
+\begin{aligned}
+\tilde{\text{Score}}'_{m,n} & = [{Q'}^\top K']_{m,n} \\
+& = \langle R_m q_m,R_n k_n\rangle \\
+& = {\left( R_m q_m \right)}^\top R_n k_n \\
+& = q_m^\top R_m^\top R_n k_n \\
+& = q_m^\top R_{n-m}k_n \\
+& = \sum_{i=0}^{D/2-1} \begin{bmatrix} q_{m,2i} & q_{m,2i+1} \end{bmatrix} R_{n-m,i} \begin{bmatrix} k_{n,2i} \\ k_{n,2i+1} \end{bmatrix} \\
+& = \langle q_m,R_{n-m}k_n \rangle
+\end{aligned}  
+
+$$
+
+当n=m，即距离为0，则旋转阵为E，即不旋转。
+
+K&V Cache 友好，旋转直接作用在K上，旋转后落盘；
+
+纯内积形态，算子友好；
+
+循环是代价，超大base的多freq为循环兜底
+
+## Appendix
+
+### Quick inference for R matrix
+
+$$
+\begin{bmatrix}
+\cos(\theta) & -\sin(\theta)\\
+\sin(\theta) & \cos(\theta)
+\end{bmatrix}
+$$
+$$
+V = \begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} \cos(\alpha) \\ \sin(\alpha) \end{bmatrix}
+$$
+Rotate $V$:
+$$
+V_r = R V
+$$
+$x_r = \cos(\alpha + \theta) = \cos(\alpha)\cos(\theta) -  \sin(\alpha)\sin(\theta)$
+Matrix $R$ provides $[\cos(\theta) \quad -\sin(\theta)]$ for $x$.
+$y_r = \sin(\alpha + \theta) = \cos(\alpha)\sin(\theta) + \sin(\alpha)\cos(\theta)$
+Matrix $R$ provides $[\sin(\theta) \quad \cos(\theta)]$ for $y$.
 
 ### Relative rotation
 
@@ -111,3 +109,19 @@ $$
 $$
 R_m^\top R_n = \bigoplus_{i=0}^{D/2-1} \left(R_{m,i}^\top R_{n,i}\right) = R_{n-m}.
 $$
+
+
+
+---
+
+$$
+R(\alpha)^\top=R(-\alpha)
+$$
+$$
+R(\alpha)R(\beta)=R(\alpha+\beta)
+$$
+
+
+
+
+
