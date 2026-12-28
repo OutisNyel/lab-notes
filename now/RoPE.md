@@ -34,26 +34,25 @@ $\text{base}$ is a large number, which is **500k** in MSA2 and is **10k** in ReF
 ---
 
 ## II Effect
-Make `RoPE(X)` $X'$
+记旋转后的 $Q,K$ 为 $Q',K'$。下式省略 Attention 得分的缩放因子 $1/\sqrt{D}$。
 
 $$
 \begin{aligned}
-\tilde{\text{Score}}'_{m,n} & = [{Q'}^\top K']_{m,n} \\
+\tilde{\text{Score}}'_{m,n} & = [Q'{K'}^\top]_{m,n} \\
 & = \langle R_m q_m,R_n k_n\rangle \\
 & = {\left( R_m q_m \right)}^\top R_n k_n \\
 & = q_m^\top R_m^\top R_n k_n \\
 & = q_m^\top R_{n-m}k_n \\
 & = \sum_{i=0}^{D/2-1} \begin{bmatrix} q_{m,2i} & q_{m,2i+1} \end{bmatrix} R_{n-m,i} \begin{bmatrix} k_{n,2i} \\ k_{n,2i+1} \end{bmatrix} \\
 & = \langle q_m,R_{n-m}k_n \rangle
-\end{aligned}  
-
+\end{aligned}
 $$
 
-当n=m，即距离为0，则旋转阵为E，即不旋转。
+当 $n=m$ 时，$R_{n-m}=I$，相对旋转角为零。
 
-K&V Cache 友好，旋转直接作用在K上，旋转后落盘；
+**为什么关注相对位置？** 在语言中，两个词谁在前、相隔多远，往往比它们在全文中排第几更重要。比如，一个注意力头要关注前一个 token，在第 10 位和第 1000 位找的都是 $n-m=-1$。用加法式绝对位置编码时，两个词一起平移，位置编码会变，得分也可能变。用 RoPE 时，只要旋转前的 $q_m,k_n$ 不变，整体平移就不会改变内积，因为 $(n+t)-(m+t)=n-m$。
 
-纯内积形态，算子友好；
+**为什么对 KV Cache 更友好？** 以 [Shaw 等人的相对位置编码](https://arxiv.org/abs/1803.02155) 为例，$k_n$ 可以缓存，但计算 $q_m^\top(k_n+r_{n-m})$ 时仍要按相对距离取出位置向量。RoPE 只需在位置 $n$ 将 $k'_n=R_nk_n$ 算一次，和 $v_n$ 一起写入 KV Cache。下一步，相对距离变了，历史 Key 无需重转。新的 Query 旋转一次，就能与所有缓存的 Key 直接做内积。
 
 循环是代价，超大base的多freq为循环兜底
 
