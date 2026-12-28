@@ -4,7 +4,7 @@
 
 ## 当前关注 · [now](now/)
 
-1. [RoPE](now/RoPE.md) 先看 8 维向量如何逐对旋转，再看 MSA2 索引分支如何只旋转查询头 128 维中的 64 维。
+1. [RoPE](now/RoPE.md) 从二维旋转矩阵出发，看查询和键的内积如何引入相对位置 $n-m$。
 2. [MSA2](now/multi-attn-merge.md) 对照[索引分支图](now/MSA2-Index-Branch.png)，按块得分选出前 128 个块，估算百万 token 下的注意力密度。
 
 ## 资料与草稿
@@ -16,9 +16,9 @@
 
 <!-- activity:start -->
 
+- 12-29 [RoPE](now/RoPE.md#relative-rotation) 展开二维矩阵乘法，按块取直和得到 $R_m^\top R_n=R_{n-m}$。
+- 12-29 [推理随记](inbox/misc.md#raw-score) 将注意力原始得分写成查询和键的逐维乘积之和。
 - 12-26 [MSA2](now/multi-attn-merge.md) 补充了索引分支的输入形状和耗时占比。
-- 12-26 [RoPE](now/RoPE.md) 新增了相对位置推导和分块旋转示例。
-- 12-26 [推理随记](inbox/misc.md) 记录了注意力按行分块和解码上下文并行。
 - 12-26 [论文库](lib/) 收录了 MiniMax M4 和 MSA2 论文。
 
 <!-- activity:end -->
