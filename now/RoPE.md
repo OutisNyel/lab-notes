@@ -83,10 +83,31 @@ $$
 
 ### Relative rotation
 
+Let $\alpha=m\theta_i,\ \beta=n\theta_i$.
+
 $$
 \begin{aligned}
-R_{m,i}^\top & = R(-m\theta_i) = R_{-m,i} \\
-R_{m,i}^\top R_{n,i} & = R(-m\theta_i + n\theta_i) = R_{n-m,i} \\
-R_m^\top R_n & = \bigoplus_{i=0}^{D/2-1} \left(R_{m,i}^\top R_{n,i}\right) = R_{n-m}.
+R_{m,i}^\top R_{n,i}
+&= \begin{bmatrix}
+\cos\alpha & \sin\alpha\\
+-\sin\alpha & \cos\alpha
+\end{bmatrix}
+\begin{bmatrix}
+\cos\beta & -\sin\beta\\
+\sin\beta & \cos\beta
+\end{bmatrix}\\[6pt]
+&= \begin{bmatrix}
+\cos\alpha\cos\beta+\sin\alpha\sin\beta & -\cos\alpha\sin\beta+\sin\alpha\cos\beta\\
+-\sin\alpha\cos\beta+\cos\alpha\sin\beta & \sin\alpha\sin\beta+\cos\alpha\cos\beta
+\end{bmatrix}\\[6pt]
+&= \begin{bmatrix}
+\cos(\beta-\alpha) & -\sin(\beta-\alpha)\\
+\sin(\beta-\alpha) & \cos(\beta-\alpha)
+\end{bmatrix}\\[6pt]
+&= R_{n-m,i}
 \end{aligned}
+$$
+
+$$
+R_m^\top R_n = \bigoplus_{i=0}^{D/2-1} \left(R_{m,i}^\top R_{n,i}\right) = R_{n-m}.
 $$
