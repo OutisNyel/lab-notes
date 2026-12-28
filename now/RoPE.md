@@ -80,3 +80,13 @@ $$
 - 另外 64 维保持不变。
 
 最终输出仍然是 128 维。
+
+### Relative rotation
+
+$$
+\begin{aligned}
+R_{m,i}^\top & = R(-m\theta_i) = R_{-m,i} \\
+R_{m,i}^\top R_{n,i} & = R(-m\theta_i + n\theta_i) = R_{n-m,i} \\
+R_m^\top R_n & = \bigoplus_{i=0}^{D/2-1} \left(R_{m,i}^\top R_{n,i}\right) = R_{n-m}.
+\end{aligned}
+$$
