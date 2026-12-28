@@ -29,3 +29,14 @@ DCP 的存在是因为 KV太大（seq_len）上去之后，单卡装不下而且
 RSInfer EvoInfer
 框架，生态位sglang vllm
 
+
+---
+
+# Raw Score
+$$
+\begin{aligned}
+\tilde{S}_{m,n} & = [Q^\top K]_{m,n} \\
+& = \langle q_m, k_n \rangle \\
+& = \sum_{i=0}^{D-1} q_{m, i} k_{n, i}
+\end{aligned} 
+$$
