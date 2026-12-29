@@ -11,6 +11,10 @@ const out = pages ? process.argv[3] : "docs";
 const repo = "https://github.com/OutisNyel/lab-notes";
 const git = (...args) => execFileSync("git", args, { encoding: "utf8" }).split("\0").filter(Boolean);
 const tracked = new Set(git("ls-files", "-z", "--", "lib", "inbox", "now", "ref", "img"));
+// Only this first-party diagram may ship as standalone HTML.
+const diagram = "now/minimax-m4-topology.html";
+const diagramURL = `https://outisnyel.github.io/lab-notes/${diagram}`;
+const standalone = new Set();
 const notes = new Set();
 const images = new Set(["img/orbit.svg"]);
 const titles = new Map();
@@ -50,6 +54,10 @@ function source(file) {
 }
 
 function href(target, from = home, kind = "link") {
+  // The GitHub README links to Pages. Resolve that exact URL locally in both builds.
+  if (target.split(/[?#]/, 1)[0] === diagramURL) {
+    target = "/" + diagram + target.slice(diagramURL.length);
+  }
   if (/^(https?:\/\/|mailto:)/i.test(target)) return target;
   const [, path, suffix] = target.match(/^([^?#]*)(.*)$/);
   const local = decode(path).replaceAll("\\", "/");
@@ -62,10 +70,12 @@ function href(target, from = home, kind = "link") {
     return (pages ? encode(relative(dir, file)) : offline) + suffix;
   }
   if (kind === "image") throw new Error(`Unsupported image: ${file}`);
-  if (file === home || /^(now|inbox|lib|ref)\/.+\.md$/i.test(file)) {
-    if (file !== home) notes.add(file);
+  if (file === home || file === diagram || /^(now|inbox|lib|ref)\/.+\.md$/i.test(file)) {
+    if (file === diagram) standalone.add(file);
+    else if (file !== home) notes.add(file);
     const hash = suffix.split("#")[1];
     if (hash) fragments.push({ from, file, hash: decode(hash) });
+    if (file === diagram && !pages) return offline + suffix;
     return (path ? encode(relative(dir, page(file))) : "") + suffix;
   }
   // Keep archives off the Pages origin, including HTML saved from third-party sites.
@@ -182,8 +192,9 @@ ${heading}${body}</article></main>
 </html>
 `);
 }
+for (const file of standalone) checkFile(file);
 for (const { from, file, hash } of fragments) {
-  const target = file === home ? html : rendered.get(file);
+  const target = file === home ? html : rendered.get(file) ?? readFileSync(file, "utf8");
   if (!target.includes(` id="${escape(hash)}"`) && !target.includes(` name="${escape(hash)}"`)) {
     throw new Error(`Broken anchor in ${from}: ${file}#${hash}`);
   }
@@ -198,6 +209,7 @@ function destination(file) {
 
 if (pages) {
   mkdirSync(out);
+  for (const file of standalone) copyFileSync(file, destination(file));
   for (const image of images) copyFileSync(image, destination(image));
   html = html.replaceAll("../img/orbit.svg", "./img/orbit.svg");
   for (const file of ["note.css", "paper.css", "headline.js", "vendor/pretext-1.0.0.js", "vendor/pretext-LICENSE.txt",
