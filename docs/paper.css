@@ -13,7 +13,7 @@
 }
 
 :root {
-  --paper: #FAF9F5;
+  --paper: #FAF8EF;
   --ink: #000000;
   color-scheme: only light;
   background: var(--paper);
