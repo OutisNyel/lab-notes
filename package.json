@@ -1,0 +1,14 @@
+{
+  "dependencies": {
+    "@mdit/plugin-katex": "1.2.1",
+    "github-slugger": "2.0.0",
+    "katex": "0.19.4",
+    "markdown-it": "15.2.2",
+    "sanitize-html": "2.19.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "name": "lab-notes"
+}

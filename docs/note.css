@@ -1,0 +1,189 @@
+/* Standalone reading page. The index keeps its own paper.css. */
+body.note-page {
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --wash: rgb(0 0 0 / 5%);
+  color-scheme: only light;
+  color: #000;
+  background: #FAF8EF;
+  width: min(89%, 43rem);
+  margin: auto;
+  padding-block: clamp(.65rem, 2vw, 1.25rem) 4rem;
+  font: clamp(1rem, .94rem + .35vw, 1.125rem)/1.85 "Noto Serif SC", "Songti SC",
+    "Source Han Serif SC", "Times New Roman", SimSun, serif;
+  overflow-wrap: anywhere;
+}
+
+.note-page ::selection {
+  color: #FAF8EF;
+  background: #000;
+}
+
+.note-page a {
+  color: inherit;
+  text-decoration: underline 1px;
+  text-underline-offset: .2em;
+}
+
+.note-page a:hover {
+  text-decoration-style: double;
+}
+
+.note-page a:focus-visible {
+  outline: 2px solid;
+  outline-offset: 3px;
+}
+
+.note-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 1em;
+  border-bottom: 1px solid;
+  margin-bottom: clamp(1.6rem, 4vw, 2.8rem);
+  font: .875rem/2.875rem var(--mono);
+  letter-spacing: .04em;
+}
+
+.note-nav a:first-child {
+  font: 1.3rem/2.875rem "Times New Roman", serif;
+  letter-spacing: normal;
+}
+
+.note-nav a:not(:hover, :focus-visible) {
+  text-decoration: none;
+}
+
+.note-body :is(h1, h2, h3, h4, h5, h6) {
+  margin: 1.65em 0 .55em;
+  font-size: 1em;
+  line-height: 1.45;
+  font-weight: 600;
+  text-wrap: balance;
+  scroll-margin-top: 1em;
+}
+
+.note-body h1 {
+  font-size: clamp(1.55rem, 1.15rem + 1.9vw, 2.15rem);
+}
+
+.note-body h2 { font-size: 1.4em; }
+.note-body h3 { font-size: 1.18em; }
+.note-body h5 { font-size: .95em; }
+.note-body h6 { font-size: .9em; }
+
+.note-body > :first-child,
+.note-body :is(h1, h2, h3) + :is(h2, h3, h4) {
+  margin-top: 0;
+}
+
+.note-body p {
+  margin-block: .95em;
+  text-wrap: pretty;
+  text-autospace: normal;
+}
+
+.note-body :is(ul, ol) {
+  padding-inline-start: 1.6em;
+}
+
+.note-body li + li {
+  margin-top: .35em;
+}
+
+.note-body blockquote {
+  margin: 1.25em 0;
+  padding-inline-start: 1em;
+  border-left: 2px solid;
+}
+
+.note-body hr {
+  border: 0;
+  border-top: 1px solid;
+  margin: 2em 0;
+}
+
+.note-body hr:has(+ hr) { margin-bottom: 3px; }
+.note-body hr + hr { margin-top: 0; }
+
+.note-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.3em auto;
+}
+
+.note-body :is(pre, code, kbd) {
+  font: .9em/1.6 var(--mono);
+  background: var(--wash);
+}
+
+.note-body :is(code, kbd) {
+  padding: .12em .3em;
+}
+
+.note-body pre {
+  padding: .9em 1em;
+  white-space: pre;
+  tab-size: 4;
+}
+
+.note-body pre code {
+  padding: 0;
+  background: none;
+  font: inherit;
+}
+
+.note-body table {
+  display: block;
+  margin-block: 1.3em;
+  border-collapse: collapse;
+  font-size: .94em;
+  line-height: 1.6;
+  overflow-wrap: normal;
+}
+
+.note-body :is(th, td) {
+  min-width: 4em;
+  padding: .45em .8em;
+  border-bottom: 1px solid rgb(0 0 0 / 22%);
+}
+
+.note-body th {
+  border-block: 1px solid;
+}
+
+/* Keep both ends of a long equation reachable, including its left edge. */
+.note-body :is(pre, table, .katex-display) {
+  overflow-x: auto;
+}
+
+.note-body .katex {
+  font-size: 1.08em;
+}
+
+.note-body .katex-display {
+  padding-block: .35em;
+}
+
+.note-body .katex-display > .katex {
+  width: max-content;
+  min-width: 100%;
+}
+
+.note-body .katex:not(.katex-display > .katex) {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: middle;
+  overflow-x: auto;
+}
+
+.note-body math:not(.katex math) {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.note-body math[display="block"]:not(.katex math) {
+  margin-block: 1em;
+  padding-block: .35em;
+}

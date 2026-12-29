@@ -37,6 +37,7 @@ HPC笔记
 
 <!--
 同级笔记引图用 ../img/文件名，移动笔记时保留图像路径。
-目录或动态更新后，在仓库根目录运行 node docs/build.mjs 刷新可直接打开的 docs/index.html。
-推送到 main 后，Pages 自动从本文件重建。保留上面的 activity 标记供自动整理使用。
+首次构建请用 Node.js 22 或更高版本，在仓库根目录运行 npm ci --ignore-scripts。
+新增笔记或图片先 git add，再从本页或已有笔记链接。更新后运行 node docs/build.mjs，双击 docs/index.html 阅读。
+推送到 main 后，Pages 自动重建。保留上面的 activity 标记供自动整理使用。
 -->
