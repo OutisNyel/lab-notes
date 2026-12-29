@@ -2,7 +2,7 @@
 
 [网页版](https://outisnyel.github.io/lab-notes/)
 
-大模型推理笔记，当前关注长上下文中的稀疏注意力。
+HPC笔记
 
 ## 当前关注 · [now](now/)
 
