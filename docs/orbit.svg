@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-120 -72 240 144">
+  <defs>
+    <path id="star" d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10"/>
+    <clipPath id="sky">
+      <path clip-rule="evenodd" d="M-120-72H120V72H-120Z M-43 0a43 43 0 1 0 86 0a43 43 0 1 0-86 0"/>
+    </clipPath>
+    <clipPath id="globe">
+      <path clip-rule="evenodd" d="M-43 0a43 43 0 1 0 86 0a43 43 0 1 0-86 0 M-55 15.4 Q0 20.6 55 15.4 v4 Q0 24.6-55 19.4Z" transform="rotate(-23)"/>
+    </clipPath>
+  </defs>
+  <g fill="none" stroke="currentColor">
+    <g clip-path="url(#sky)">
+      <ellipse rx="111" ry="20" transform="rotate(-23)" stroke-width="1.35"/>
+      <ellipse rx="89" ry="33" transform="rotate(29)" stroke-dasharray="3 3"/>
+    </g>
+    <g clip-path="url(#globe)">
+      <circle r="43" stroke-width="2.5"/>
+      <g transform="rotate(31)">
+      <path stroke-width="0.57" d="M-3.55 -42.85 Q0 -41.04 3.55 -42.85"/>
+      <path stroke-width="0.59" d="M-7.08 -42.41 Q0 -38.79 7.08 -42.41"/>
+      <path stroke-width="0.62" d="M-10.56 -41.68 Q0 -36.28 10.56 -41.68"/>
+      <path stroke-width="0.66" d="M-13.96 -40.67 Q0 -33.53 13.96 -40.67"/>
+      <path stroke-width="0.7" d="M-17.27 -39.38 Q0 -30.54 17.27 -39.38"/>
+      <path stroke-width="0.75" d="M-20.47 -37.82 Q0 -27.35 20.47 -37.82"/>
+      <path stroke-width="0.79" d="M-23.52 -36 Q0 -23.97 23.52 -36"/>
+      <path stroke-width="0.84" d="M-26.41 -33.93 Q0 -20.42 26.41 -33.93"/>
+      <path stroke-width="0.9" d="M-29.12 -31.64 Q0 -16.74 29.12 -31.64"/>
+      <path stroke-width="0.95" d="M-31.64 -29.12 Q0 -12.94 31.64 -29.12"/>
+      <path stroke-width="1.01" d="M-33.93 -26.41 Q0 -9.05 33.93 -26.41"/>
+      <path stroke-width="1.07" d="M-36 -23.52 Q0 -5.1 36 -23.52"/>
+      <path stroke-width="1.13" d="M-37.82 -20.47 Q0 -1.12 37.82 -20.47"/>
+      <path stroke-width="1.19" d="M-39.38 -17.27 Q0 2.87 39.38 -17.27"/>
+      <path stroke-width="1.26" d="M-40.67 -13.96 Q0 6.85 40.67 -13.96"/>
+      <path stroke-width="1.32" d="M-41.68 -10.56 Q0 10.77 41.68 -10.56"/>
+      <path stroke-width="1.39" d="M-42.41 -7.08 Q0 14.62 42.41 -7.08"/>
+      <path stroke-width="1.46" d="M-42.85 -3.55 Q0 18.37 42.85 -3.55"/>
+      <path stroke-width="1.54" d="M-43 0 Q0 22 43 0"/>
+      <path stroke-width="1.61" d="M-42.85 3.55 Q0 25.48 42.85 3.55"/>
+      <path stroke-width="1.68" d="M-42.41 7.08 Q0 28.78 42.41 7.08"/>
+      <path stroke-width="1.76" d="M-41.68 10.56 Q0 31.88 41.68 10.56"/>
+      <path stroke-width="1.84" d="M-40.67 13.96 Q0 34.77 40.67 13.96"/>
+      <path stroke-width="1.92" d="M-39.38 17.27 Q0 37.42 39.38 17.27"/>
+      <path stroke-width="2" d="M-37.82 20.47 Q0 39.81 37.82 20.47"/>
+      <path stroke-width="2.08" d="M-36 23.52 Q0 41.94 36 23.52"/>
+      <path stroke-width="2.16" d="M-33.93 26.41 Q0 43.77 33.93 26.41"/>
+      <path stroke-width="2.25" d="M-31.64 29.12 Q0 45.31 31.64 29.12"/>
+      <path stroke-width="2.33" d="M-29.12 31.64 Q0 46.54 29.12 31.64"/>
+      <path stroke-width="2.42" d="M-26.41 33.93 Q0 47.45 26.41 33.93"/>
+      <path stroke-width="2.51" d="M-23.52 36 Q0 48.03 23.52 36"/>
+      <path stroke-width="2.59" d="M-20.47 37.82 Q0 48.29 20.47 37.82"/>
+      <path stroke-width="2.68" d="M-17.27 39.38 Q0 48.22 17.27 39.38"/>
+      <path stroke-width="2.78" d="M-13.96 40.67 Q0 47.81 13.96 40.67"/>
+      <path stroke-width="2.87" d="M-10.56 41.68 Q0 47.08 10.56 41.68"/>
+      <path stroke-width="2.96" d="M-7.08 42.41 Q0 46.03 7.08 42.41"/>
+      <path stroke-width="3.05" d="M-3.55 42.85 Q0 44.67 3.55 42.85"/>
+      </g>
+    </g>
+    <path d="M-43 18.44 Q0 21.56 43 18.44" stroke-width="1.35" transform="rotate(-23)"/>
+  </g>
+  <circle cx="74" cy="-46" r="5"/>
+  <circle cx="-71" cy="46" r="3.5"/>
+  <circle cx="58" cy="51" r="2"/>
+  <use href="#star" transform="translate(-91 -19) scale(1.1)"/>
+  <use href="#star" transform="translate(-56 -40) scale(.52)"/>
+  <use href="#star" transform="translate(91 15) scale(.8)"/>
+</svg>
