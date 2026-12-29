@@ -24,10 +24,10 @@
 
 <!-- activity:start -->
 
+- 12-29 [K & V 共享](now/attention-to-modern-k-v-sharing.md) 从朴素 Attention 讲起，看 softmax 加权求和如何取代 arg max 硬选择。
 - 12-29 [RoPE](now/RoPE.md#relative-rotation) 展开二维矩阵乘法，按块取直和得到 $R_m^\top R_n=R_{n-m}$。
 - 12-29 [推理随记](inbox/misc.md#raw-score) 将注意力原始得分写成查询和键的逐维乘积之和。
 - 12-26 [MSA2](now/multi-attn-merge.md) 补充了索引分支的输入形状和耗时占比。
-- 12-26 [论文库](lib/) 收录了 MiniMax M4 和 MSA2 论文。
 
 <!-- activity:end -->
 
