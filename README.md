@@ -12,14 +12,17 @@
 ## 已整理 · [lib](lib/)
 
 - [从朴素 Attention 到现代 K & V 共享](lib/attention-to-modern-k-v-sharing.md) 给定查询 $q$，如何用内积 $q^\top h_t$ 衡量各位置的相关性？
-- [MiniMax M4](lib/MiniMax-M4-2612.11484.pdf) 在算力约束下，如何协同设计模型和推理系统？
-- [MSA2](lib/MiniMax-Sparse-Attention-2-2612.07395.pdf) 长上下文中的稀疏注意力，如何从减少计算量走到实际加速？
 
 ## 待整理 · [inbox](inbox/)
 
 - [推理随记](inbox/misc.md) 注意力按行分块、解码上下文并行与原始得分。
 - [Prefill](img/Prefill.png) 图解
 - [KV Cache](img/K%20Cache%20%26%20V%20Cache.png) 图解
+
+## 参考资料 · [ref](ref/)
+
+- [MiniMax M4](ref/MiniMax-M4-2612.11484.pdf) 在算力约束下，如何协同设计模型和推理系统？ [英文论文 HTML](ref/MiniMax-M4-2612.11484.html) · [中文官方博客](ref/MiniMax-M4-2612.11484-zh-official-blog.html)
+- [MSA2](ref/MiniMax-Sparse-Attention-2-2612.07395.pdf) 长上下文中的稀疏注意力，如何从减少计算量走到实际加速？ [英文论文 HTML](ref/MiniMax-Sparse-Attention-2-2612.07395.html) · [中文作者解读（青稞转载）](ref/MiniMax-Sparse-Attention-2-2612.07395-zh-author-commentary-qingke.html)
 
 ## 近期动态
 

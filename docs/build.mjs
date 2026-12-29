@@ -6,7 +6,7 @@ import { basename, join } from "node:path";
 const pages = process.argv[2] === "--pages";
 const out = pages ? process.argv[3] : "docs";
 const repo = "https://github.com/OutisNyel/lab-notes";
-const tracked = execFileSync("git", ["ls-files", "-z", "--", "lib", "inbox", "now", "img"],
+const tracked = execFileSync("git", ["ls-files", "-z", "--", "lib", "inbox", "now", "ref", "img"],
   { encoding: "utf8" }).split("\0").filter(Boolean);
 
 const escape = text => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
@@ -15,7 +15,7 @@ const encode = path => path.split("/").map(encodeURIComponent).join("/");
 
 // Follow a note moved with git mv, but never guess between duplicates or list private drafts.
 function resolve(path) {
-  if (/^(lib|inbox|now)\/$/.test(path) || tracked.includes(path)) return path;
+  if (/^(lib|inbox|now|ref)\/$/.test(path) || tracked.includes(path)) return path;
   const matches = tracked.filter(file => basename(file) === basename(path));
   if (matches.length !== 1) throw new Error(`Check missing or ambiguous README link: ${path}`);
   return matches[0];
@@ -45,22 +45,22 @@ function inline(text) {
 }
 
 const original = readFileSync("README.md", "utf8");
-const readme = original.replace(/\]\(((?:lib|now|inbox|img)\/[^)#]*)(#[^)]*)?\)/g,
+const readme = original.replace(/\]\(((?:lib|now|inbox|ref|img)\/[^)#]*)(#[^)]*)?\)/g,
   (_, path, hash = "") => `](${encode(resolve(decodeURIComponent(path)))}${hash})`);
 const intro = readme.split(/\r?\n/).find(line => line && !/^[#\[<]/.test(line));
 const sections = new Map();
-const headings = /^## (.+?) · \[(lib|inbox|now)\]\(\2\/\)/gm;
+const headings = /^## (.+?) · \[(lib|inbox|now|ref)\]\(\2\/\)/gm;
 for (const [, label, dir] of readme.matchAll(headings)) {
   sections.set(dir, { label, items: [] });
 }
-if (sections.size !== 3 || !intro) throw new Error("Check README introduction and directory headings");
+if (sections.size !== 4 || !intro) throw new Error("Check README introduction and directory headings");
 
 const [guide, rest] = readme.split("<!-- activity:start -->");
 if (!rest?.includes("<!-- activity:end -->")) throw new Error("Missing README activity markers");
 const activity = rest.split("<!-- activity:end -->")[0];
 let current;
 for (const line of guide.split(/\r?\n/)) {
-  const heading = line.match(/^## .*?\[(lib|inbox|now)\]/);
+  const heading = line.match(/^## .*?\[(lib|inbox|now|ref)\]/);
   if (heading) current = heading[1];
   const entry = line.match(/^(?:-|\d+\.) \[([^\]]+)\]\(([^)]+)\)\s*(.*)$/);
   if (!entry) continue;
