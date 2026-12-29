@@ -1,24 +1,21 @@
-import { prepareWithSegments, measureNaturalWidth } from "./vendor/pretext-1.0.0.js";
-
-const headline = document.querySelector("h1");
-
-// Measure the roman and italic runs once, in ems, after the web fonts settle.
-await document.fonts.ready;
-const widths = Array.from(headline.children, (run) => {
-  const style = getComputedStyle(run);
-  const scale = 100 / parseFloat(style.fontSize);
-  const font = `${style.fontStyle} 100px ${style.fontFamily}`;
-  const text = prepareWithSegments(run.textContent, font, {
-    letterSpacing: parseFloat(style.letterSpacing) * scale,
+// Classic scripts also work when opening docs/index.html via file://.
+document.fonts.ready.then(() => {
+  if (!window.Pretext) return;
+  const title = document.querySelector("h1");
+  const words = title.querySelectorAll("span, em");
+  const widths = Array.from(words, word => {
+    const style = getComputedStyle(word);
+    const font = `${style.fontStyle} 100px ${style.fontFamily}`;
+    const letterSpacing = 100 * parseFloat(style.letterSpacing) / parseFloat(style.fontSize);
+    const text = Pretext.prepareWithSegments(word.textContent, font, { letterSpacing });
+    return Pretext.measureNaturalWidth(text) / 100;
   });
-  return measureNaturalWidth(text) / 100;
-});
 
-new ResizeObserver(([entry]) => {
-  const style = getComputedStyle(headline);
-  const stacked = style.flexDirection === "column";
-  const gap = parseFloat(style.columnGap) / parseFloat(style.fontSize);
-  const measure = stacked ? Math.max(...widths) : widths[0] + gap + widths[1];
-  const size = entry.contentRect.width * (stacked ? .84 : .9) / measure;
-  headline.style.setProperty("--size", `${size.toFixed(2)}px`);
-}).observe(headline);
+  // The engraving and both gaps scale with the type.
+  const style = getComputedStyle(title);
+  const ornament = parseFloat(style.getPropertyValue("--orbit")) + 2 * parseFloat(style.columnGap) / parseFloat(style.fontSize);
+  const measure = widths[0] + ornament + widths[1];
+  new ResizeObserver(([entry]) => {
+    title.style.setProperty("--fit", `${(entry.contentRect.width / measure).toFixed(2)}px`);
+  }).observe(title);
+});

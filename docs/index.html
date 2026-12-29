@@ -1,34 +1,60 @@
 <!doctype html>
-<html lang="en">
+<!-- The contents of main are generated from README.md by node docs/build.mjs. -->
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="only light">
-  <title>Hello, world. — Lab Notes</title>
-  <link rel="icon" href="./orbit.svg" type="image/svg+xml">
+  <title>Lab Notes · OutisNyel</title>
+  <link rel="icon" href="../img/orbit.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./paper.css">
-  <script type="module" src="./headline.js"></script>
+  <script defer src="./vendor/pretext-1.0.0.js"></script>
+  <script defer src="./headline.js"></script>
 </head>
 <body>
   <header>
-    <div class="masthead">Lab Notes</div>
-    <a href="https://github.com/OutisNyel/lab-notes" aria-label="Lab Notes on GitHub">
-      GitHub
-      <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
-        <path d="M2 14 14 2M3 2h11v11" stroke="currentColor" fill="none" stroke-width="1.6"/>
-      </svg>
-    </a>
+    <div class="folio">
+      <span><i>By</i> OutisNyel</span>
+      <a href="https://github.com/OutisNyel/lab-notes" aria-label="在 GitHub 打开 Lab Notes">GitHub ↗</a>
+    </div>
+    <h1 lang="en"><span>Lab</span> <img src="../img/orbit.svg" alt="" width="240" height="144"> <em>Notes</em></h1>
   </header>
   <main>
-    <img src="./orbit.svg" alt="" width="240" height="144">
-    <h1><span>Hello,</span> <em>world.</em></h1>
+    <p class="intro">大模型推理笔记，当前关注长上下文中的稀疏注意力。</p>
+    <div class="columns">
+      <section>
+        <h2><a href="../lib/">lib<span aria-hidden="true">↗</span><small>已整理</small></a></h2>
+        <ul>
+          <li><h3 lang="en"><a href="../lib/MiniMax-M4-2612.11484.pdf">MiniMax M4</a></h3><p>在算力约束下，如何协同设计模型和推理系统？</p></li>
+          <li><h3 lang="en"><a href="../lib/MiniMax-Sparse-Attention-2-2612.07395.pdf">MSA2</a></h3><p>长上下文中的稀疏注意力，如何从减少计算量走到实际加速？</p></li>
+        </ul>
+      </section>
+      <section>
+        <h2><a href="../inbox/">inbox<span aria-hidden="true">↗</span><small>待整理</small></a></h2>
+        <ul>
+          <li><h3 lang="zh-CN"><a href="../inbox/misc.md">推理随记</a></h3><p>注意力按行分块、解码上下文并行与原始得分。</p></li>
+          <li><h3 lang="en"><a href="../img/Prefill.png">Prefill</a></h3><p>图解</p></li>
+          <li><h3 lang="en"><a href="../img/K%20Cache%20%26%20V%20Cache.png">KV Cache</a></h3><p>图解</p></li>
+        </ul>
+      </section>
+      <section>
+        <h2><a href="../now/">now<span aria-hidden="true">↗</span><small>当前关注</small></a></h2>
+        <ul>
+          <li><h3 lang="en"><a href="../now/RoPE.md">RoPE</a></h3><p>从二维旋转矩阵出发，看查询和键的内积如何引入相对位置 <i>n−m</i>。</p></li>
+          <li><h3 lang="en"><a href="../now/multi-attn-merge.md">MSA2</a></h3><p>对照<a href="../img/MSA2-Index-Branch.png">索引分支图</a>，按块得分选出前 128 个块，估算百万 token 下的注意力密度。</p></li>
+        </ul>
+      </section>
+    </div>
+    <section class="activity">
+      <h2>近期动态</h2>
+      <ul>
+        <li><span>12-29</span><a href="../now/RoPE.md#relative-rotation">RoPE</a><p>展开二维矩阵乘法，按块取直和得到 <i>R<sub>m</sub><sup>⊤</sup> R<sub>n</sub>=R<sub>n−m</sub></i>。</p></li>
+        <li><span>12-29</span><a href="../inbox/misc.md#raw-score">推理随记</a><p>将注意力原始得分写成查询和键的逐维乘积之和。</p></li>
+        <li><span>12-26</span><a href="../now/multi-attn-merge.md">MSA2</a><p>补充了索引分支的输入形状和耗时占比。</p></li>
+        <li><span>12-26</span><a href="../lib/">论文库</a><p>收录了 MiniMax M4 和 MSA2 论文。</p></li>
+      </ul>
+    </section>
   </main>
-  <footer>
-    <div class="byline"><i>By</i> OutisNyel</div>
-    <svg width="46" height="20" viewBox="0 0 46 20" aria-hidden="true">
-      <path fill="currentColor" d="M23 0Q24 9 32 10Q24 11 23 20Q22 11 14 10Q22 9 23 0M6 6 10 10 6 14 2 10ZM40 6 44 10 40 14 36 10Z"/>
-    </svg>
-    <div class="issue">No. 001</div>
-  </footer>
+  <footer aria-hidden="true">◆　✦　◆</footer>
 </body>
 </html>

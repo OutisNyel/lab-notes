@@ -1,16 +1,24 @@
 # Lab Notes
 
+[网页版](https://outisnyel.github.io/lab-notes/)
+
 大模型推理笔记，当前关注长上下文中的稀疏注意力。
+
+## 已整理 · [lib](lib/)
+
+- [MiniMax M4](lib/MiniMax-M4-2612.11484.pdf) 在算力约束下，如何协同设计模型和推理系统？
+- [MSA2](lib/MiniMax-Sparse-Attention-2-2612.07395.pdf) 长上下文中的稀疏注意力，如何从减少计算量走到实际加速？
+
+## 待整理 · [inbox](inbox/)
+
+- [推理随记](inbox/misc.md) 注意力按行分块、解码上下文并行与原始得分。
+- [Prefill](img/Prefill.png) 图解
+- [KV Cache](img/K%20Cache%20%26%20V%20Cache.png) 图解
 
 ## 当前关注 · [now](now/)
 
 1. [RoPE](now/RoPE.md) 从二维旋转矩阵出发，看查询和键的内积如何引入相对位置 $n-m$。
-2. [MSA2](now/multi-attn-merge.md) 对照[索引分支图](now/MSA2-Index-Branch.png)，按块得分选出前 128 个块，估算百万 token 下的注意力密度。
-
-## 资料与草稿
-
-- [lib](lib/) 已整理的论文，包括 [MiniMax M4](lib/MiniMax-M4-2612.11484.pdf) 和 [MSA2](lib/MiniMax-Sparse-Attention-2-2612.07395.pdf)。
-- [inbox](inbox/) 尚未整理的[推理随记](inbox/misc.md)、[Prefill](inbox/Prefill.png) 和 [KV Cache](inbox/K%20Cache%20%26%20V%20Cache.png) 图解。
+2. [MSA2](now/multi-attn-merge.md) 对照[索引分支图](img/MSA2-Index-Branch.png)，按块得分选出前 128 个块，估算百万 token 下的注意力密度。
 
 ## 近期动态
 
@@ -22,3 +30,9 @@
 - 12-26 [论文库](lib/) 收录了 MiniMax M4 和 MSA2 论文。
 
 <!-- activity:end -->
+
+<!--
+同级笔记引图用 ../img/文件名，移动笔记时保留图像路径。
+目录或动态更新后，在仓库根目录运行 node docs/build.mjs 刷新可直接打开的 docs/index.html。
+推送到 main 后，Pages 自动从本文件重建。保留上面的 activity 标记供自动整理使用。
+-->
