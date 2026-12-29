@@ -6,7 +6,7 @@ HPC笔记
 
 ## 当前关注 · [now](now/)
 
-1. [MiniMax M4 交互式架构图](https://outisnyel.github.io/lab-notes/now/minimax-m4-topology.html) 从文本和图像输入到词表输出，逐层查看算子与张量形状。
+1. [MiniMax M4 架构图](https://outisnyel.github.io/lab-notes/now/minimax-m4-topology.html) 从文本和图像输入到词表输出，逐层查看算子与张量形状。
 
 ## 已整理 · [lib](lib/)
 
