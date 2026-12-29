@@ -23,6 +23,13 @@
     <p class="intro">大模型推理笔记，当前关注长上下文中的稀疏注意力。</p>
     <div class="columns">
       <section>
+        <h2><a href="../now/">now<span aria-hidden="true">↗</span><small>当前关注</small></a></h2>
+        <ul>
+          <li><h3 lang="en"><a href="../now/RoPE.md">RoPE</a></h3><p>从二维旋转矩阵出发，看查询和键的内积如何引入相对位置 <i>n−m</i>。</p></li>
+          <li><h3 lang="en"><a href="../now/multi-attn-merge.md">MSA2</a></h3><p>对照<a href="../img/MSA2-Index-Branch.png">索引分支图</a>，按块得分选出前 128 个块，估算百万 token 下的注意力密度。</p></li>
+        </ul>
+      </section>
+      <section>
         <h2><a href="../lib/">lib<span aria-hidden="true">↗</span><small>已整理</small></a></h2>
         <ul>
           <li><h3 lang="en"><a href="../lib/MiniMax-M4-2612.11484.pdf">MiniMax M4</a></h3><p>在算力约束下，如何协同设计模型和推理系统？</p></li>
@@ -35,13 +42,6 @@
           <li><h3 lang="zh-CN"><a href="../inbox/misc.md">推理随记</a></h3><p>注意力按行分块、解码上下文并行与原始得分。</p></li>
           <li><h3 lang="en"><a href="../img/Prefill.png">Prefill</a></h3><p>图解</p></li>
           <li><h3 lang="en"><a href="../img/K%20Cache%20%26%20V%20Cache.png">KV Cache</a></h3><p>图解</p></li>
-        </ul>
-      </section>
-      <section>
-        <h2><a href="../now/">now<span aria-hidden="true">↗</span><small>当前关注</small></a></h2>
-        <ul>
-          <li><h3 lang="en"><a href="../now/RoPE.md">RoPE</a></h3><p>从二维旋转矩阵出发，看查询和键的内积如何引入相对位置 <i>n−m</i>。</p></li>
-          <li><h3 lang="en"><a href="../now/multi-attn-merge.md">MSA2</a></h3><p>对照<a href="../img/MSA2-Index-Branch.png">索引分支图</a>，按块得分选出前 128 个块，估算百万 token 下的注意力密度。</p></li>
         </ul>
       </section>
     </div>

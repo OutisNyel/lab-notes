@@ -4,6 +4,11 @@
 
 大模型推理笔记，当前关注长上下文中的稀疏注意力。
 
+## 当前关注 · [now](now/)
+
+1. [RoPE](now/RoPE.md) 从二维旋转矩阵出发，看查询和键的内积如何引入相对位置 $n-m$。
+2. [MSA2](now/multi-attn-merge.md) 对照[索引分支图](img/MSA2-Index-Branch.png)，按块得分选出前 128 个块，估算百万 token 下的注意力密度。
+
 ## 已整理 · [lib](lib/)
 
 - [MiniMax M4](lib/MiniMax-M4-2612.11484.pdf) 在算力约束下，如何协同设计模型和推理系统？
@@ -14,11 +19,6 @@
 - [推理随记](inbox/misc.md) 注意力按行分块、解码上下文并行与原始得分。
 - [Prefill](img/Prefill.png) 图解
 - [KV Cache](img/K%20Cache%20%26%20V%20Cache.png) 图解
-
-## 当前关注 · [now](now/)
-
-1. [RoPE](now/RoPE.md) 从二维旋转矩阵出发，看查询和键的内积如何引入相对位置 $n-m$。
-2. [MSA2](now/multi-attn-merge.md) 对照[索引分支图](img/MSA2-Index-Branch.png)，按块得分选出前 128 个块，估算百万 token 下的注意力密度。
 
 ## 近期动态
 
