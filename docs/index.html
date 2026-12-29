@@ -25,8 +25,7 @@
       <section>
         <h2><a href="../now/">now<span aria-hidden="true">↗</span><small>当前关注</small></a></h2>
         <ul>
-          <li><h3 lang="en"><a href="now/RoPE.html">RoPE</a></h3><p>从二维旋转矩阵出发，看查询和键的内积如何引入相对位置 <i>n−m</i>。</p></li>
-          <li><h3 lang="en"><a href="now/multi-attn-merge.html">MSA2</a></h3><p>对照<a href="../img/MSA2-Index-Branch.png">索引分支图</a>，按块得分选出前 128 个块，估算百万 token 下的注意力密度。</p></li>
+          
         </ul>
       </section>
       <section>
@@ -38,6 +37,8 @@
       <section>
         <h2><a href="../inbox/">inbox<span aria-hidden="true">↗</span><small>待整理</small></a></h2>
         <ul>
+          <li><h3 lang="en"><a href="inbox/RoPE.html">RoPE</a></h3><p>从二维旋转矩阵出发，看查询和键的内积如何引入相对位置 <i>n−m</i>。</p></li>
+          <li><h3 lang="en"><a href="inbox/multi-attn-merge.html">MSA2</a></h3><p>对照<a href="../img/MSA2-Index-Branch.png">索引分支图</a>，按块得分选出前 128 个块，估算百万 token 下的注意力密度。</p></li>
           <li><h3 lang="zh-CN"><a href="inbox/misc.html">推理随记</a></h3><p>注意力按行分块、解码上下文并行与原始得分。</p></li>
           <li><h3 lang="en"><a href="../img/Prefill.png">Prefill</a></h3><p>图解</p></li>
           <li><h3 lang="en"><a href="../img/K%20Cache%20%26%20V%20Cache.png">KV Cache</a></h3><p>图解</p></li>
@@ -55,9 +56,9 @@
       <h2>近期动态</h2>
       <ul>
         <li><span>12-29</span><a href="lib/attention-to-modern-k-v-sharing.html">K &amp; V 共享</a><p>已归档至 lib，比较 arg max 硬选择与 softmax 加权求和。</p></li>
-        <li><span>12-29</span><a href="now/RoPE.html#relative-rotation">RoPE</a><p>展开二维矩阵乘法，按块取直和得到 <i>R<sub>m</sub><sup>⊤</sup> R<sub>n</sub>=R<sub>n−m</sub></i>。</p></li>
+        <li><span>12-29</span><a href="inbox/RoPE.html#relative-rotation">RoPE</a><p>展开二维矩阵乘法，按块取直和得到 <i>R<sub>m</sub><sup>⊤</sup> R<sub>n</sub>=R<sub>n−m</sub></i>。</p></li>
         <li><span>12-29</span><a href="inbox/misc.html#raw-score">推理随记</a><p>将注意力原始得分写成查询和键的逐维乘积之和。</p></li>
-        <li><span>12-26</span><a href="now/multi-attn-merge.html">MSA2</a><p>补充了索引分支的输入形状和耗时占比。</p></li>
+        <li><span>12-26</span><a href="inbox/multi-attn-merge.html">MSA2</a><p>补充了索引分支的输入形状和耗时占比。</p></li>
       </ul>
     </section>
   </main>
