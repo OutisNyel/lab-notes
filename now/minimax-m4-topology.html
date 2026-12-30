@@ -180,6 +180,62 @@ html:has(dialog[open]) { overflow:hidden }
   .key, .sheet .key { font-size:11px }
   .notes { column-gap:7px }
 }
+/* MoE uses the same chapter and a single, replaceable figure. */
+#moe { --red: #ac321e; overflow-anchor:none }
+#moe-art svg { max-width:488px }
+#moe[data-view="vision"] svg { max-width:375px }
+#moe .kicker.sub::before, #moe .kicker.sub::after { display:none }
+#moe [data-back] {
+  padding:3px 0; border:0; cursor:pointer; color:var(--red);
+  background:none; font:600 14px/1.25 "Segoe UI",sans-serif
+}
+#moe [data-back]:hover { text-decoration:underline; text-underline-offset:4px }
+#moe h2.small { font-size:clamp(32px,4cqw,46px) }
+#moe .key { grid-template-columns: 12% 1fr }
+#moe .jump { gap:8px 20px }
+#moe .jump [data-open]:not([hidden]) { flex-basis:100%; text-align:left }
+#moe [data-open], [data-tip] { touch-action:manipulation }
+#moe-art text { fill:#251f1c; font:16px "Segoe UI","Microsoft YaHei",sans-serif; text-anchor:middle }
+#moe-art .serif { font:600 19px var(--serif) }
+#moe-art .shape { font:15px var(--mono); fill:#514a42 }
+#moe-art .io { font:600 17px var(--mono) }
+#moe-art .hint, #moe-art .sm { font-size:14px; fill:#655a50 }
+#moe-art .pick { cursor:pointer; outline:none }
+#moe-art .pick:is(:hover,:focus-visible) rect { fill:#ffd5c5; stroke:var(--red); stroke-width:1.8px }
+#moe-art .pick .more { stroke:#a33927; fill:none; stroke-width:1.5 }
+#moe-art .choice { fill:var(--red); font-size:14px }
+#moe-art .wire { fill:none; stroke:#463b33; stroke-linejoin:round; stroke-width:1.45; marker-end:url(#arr) }
+#moe-art .ctrl { stroke:#b63a25; stroke-dasharray:4 3; marker-end:url(#ctr) }
+#moe-art .thin { marker-end:none }
+#moe-art .math { font:italic 600 20px var(--serif) }
+#moe-art .size { font:14px var(--mono); fill:#54463d; letter-spacing:.02em }
+svg [data-tip] { cursor:help; outline:none }
+svg [data-tip] .hair { stroke:#b43b23; stroke-width:1.2; fill:none; stroke-dasharray:1.5 3 }
+svg [data-tip]:is(.lit,:focus-visible) :is(rect,.opFace) { fill:#ffdfd3; stroke:#ac321e; stroke-width:1.9 }
+svg [data-tip].lit .hair { stroke-width:1.75 }
+#tip {
+  position:fixed; z-index:11; padding:16px; border:1px solid #463b35;
+  background:#29241f; color:#fffaf3; border-radius:10px; box-shadow:0 6px 18px #33241a29;
+  width:min(274px, calc(100vw - 20px)); line-height:1.55; font-size:13px
+}
+#tip strong { display:block; font-size:15px; line-height:1.25; color:#fff6ea; font-weight:600 }
+#tip span { display:block; margin:7px 0 9px; color:#f2eae1 }
+#tip code { font:14px/1.5 var(--mono); color:#ffbca5; display:block; white-space:normal }
+#tip samp { font:13px/1.45 var(--mono); display:block; border-top:1px solid #554d44; padding-top:8px; margin-top:8px }
+#moe.showhelp article :is(p,.notes), #decoder.showhelp article :is(p,.notes) { visibility:hidden }
+@media (max-width:760px) {
+  #moe { min-height:min(calc(100svh - var(--bar)),810px) }
+  #moe .kicker { min-height:24px }
+  #moe h2.small { font-size:32px }
+  #moe-art svg { max-width:404px }
+  #moe .key { grid-template-columns:15% 1fr }
+  #moe .jump { gap:0 17px; margin-top:12px }
+  #tip { width:min(92vw, 400px); padding:10px 14px; line-height:1.35 }
+  #tip span { margin:4px 0 }
+  #tip samp { margin-top:4px; padding-top:4px }
+  #tip code { font-size:13px }
+}
+
 </style>
 </head>
 <body><div class="book"><nav aria-label="章节"><strong>M4</strong>
@@ -496,7 +552,16 @@ html:has(dialog[open]) { overflow:hidden }
 <path class="flow" d="M240 125V111 M240 93V78"/><path class="flow" d="M240 47V33 M240 15V0"/>
 <path class="flow" d="M240 165H132Q125 165 125 158V109Q125 102 132 102H230"/>
 <path class="flow" d="M240 90H132Q125 90 125 83V31Q125 24 132 24H230"/>
-<g fill="#fffdf8" stroke="#38312a" stroke-width="1.45"><circle cx="240" cy="24" r="9"/><circle cx="240" cy="102" r="9"/><path d="M234 24h12m-6 -6v12M234 102h12m-6 -6v12"/></g>
+<g transform="translate(240 24)" role="button" tabindex="0" data-tip="ffnAdd" aria-expanded="false" aria-label="MoE残差相加">
+  <circle r="14" fill="transparent"/>
+  <circle class="opFace" r="9" fill="#fffdf8" stroke="#38312a" stroke-width="1.45"/>
+  <path d="M-6 0h12M0 -6v12" stroke="#38312a" stroke-width="1.45"/>
+</g>
+<g transform="translate(240 102)" role="button" tabindex="0" data-tip="attnAdd" aria-expanded="false" aria-label="注意力残差相加">
+  <circle r="14" fill="transparent"/>
+  <circle class="opFace" r="9" fill="#fffdf8" stroke="#38312a" stroke-width="1.45"/>
+  <path d="M-6 0h12M0 -6v12" stroke="#38312a" stroke-width="1.45"/>
+</g>
 <rect x="169" y="47" width="142" height="31" rx="4" class="op" fill="var(--rose)"/><text x="240" y="69">MoE</text>
 <rect x="169" y="125" width="142" height="31" rx="4" class="op" fill="var(--sun)"/><text x="240" y="147">MSA v2</text>
 <a href="#moe" aria-label="查看 MoE">
@@ -507,7 +572,16 @@ html:has(dialog[open]) { overflow:hidden }
 <path class="flow" d="M240 125V111 M240 93V78"/><path class="flow" d="M240 47V33 M240 15V0"/>
 <path class="flow" d="M240 165H132Q125 165 125 158V109Q125 102 132 102H230"/>
 <path class="flow" d="M240 90H132Q125 90 125 83V31Q125 24 132 24H230"/>
-<g fill="#fffdf8" stroke="#38312a" stroke-width="1.45"><circle cx="240" cy="24" r="9"/><circle cx="240" cy="102" r="9"/><path d="M234 24h12m-6 -6v12M234 102h12m-6 -6v12"/></g>
+<g transform="translate(240 24)" role="button" tabindex="0" data-tip="ffnAdd" aria-expanded="false" aria-label="MoE残差相加">
+  <circle r="14" fill="transparent"/>
+  <circle class="opFace" r="9" fill="#fffdf8" stroke="#38312a" stroke-width="1.45"/>
+  <path d="M-6 0h12M0 -6v12" stroke="#38312a" stroke-width="1.45"/>
+</g>
+<g transform="translate(240 102)" role="button" tabindex="0" data-tip="attnAdd" aria-expanded="false" aria-label="注意力残差相加">
+  <circle r="14" fill="transparent"/>
+  <circle class="opFace" r="9" fill="#fffdf8" stroke="#38312a" stroke-width="1.45"/>
+  <path d="M-6 0h12M0 -6v12" stroke="#38312a" stroke-width="1.45"/>
+</g>
 <rect x="169" y="47" width="142" height="31" rx="4" class="op" fill="var(--rose)"/><text x="240" y="69">MoE</text>
 <rect x="169" y="125" width="142" height="31" rx="4" class="op" fill="var(--sun)"/><text x="240" y="147">MSA v2</text>
 <a href="#moe" aria-label="查看 MoE">
@@ -518,7 +592,16 @@ html:has(dialog[open]) { overflow:hidden }
 <path class="flow" d="M240 125V111 M240 93V78"/><path class="flow" d="M240 47V33 M240 15V0"/>
 <path class="flow" d="M240 165H132Q125 165 125 158V109Q125 102 132 102H230"/>
 <path class="flow" d="M240 90H132Q125 90 125 83V31Q125 24 132 24H230"/>
-<g fill="#fffdf8" stroke="#38312a" stroke-width="1.45"><circle cx="240" cy="24" r="9"/><circle cx="240" cy="102" r="9"/><path d="M234 24h12m-6 -6v12M234 102h12m-6 -6v12"/></g>
+<g transform="translate(240 24)" role="button" tabindex="0" data-tip="ffnAdd" aria-expanded="false" aria-label="MoE残差相加">
+  <circle r="14" fill="transparent"/>
+  <circle class="opFace" r="9" fill="#fffdf8" stroke="#38312a" stroke-width="1.45"/>
+  <path d="M-6 0h12M0 -6v12" stroke="#38312a" stroke-width="1.45"/>
+</g>
+<g transform="translate(240 102)" role="button" tabindex="0" data-tip="attnAdd" aria-expanded="false" aria-label="注意力残差相加">
+  <circle r="14" fill="transparent"/>
+  <circle class="opFace" r="9" fill="#fffdf8" stroke="#38312a" stroke-width="1.45"/>
+  <path d="M-6 0h12M0 -6v12" stroke="#38312a" stroke-width="1.45"/>
+</g>
 <rect x="169" y="47" width="142" height="31" rx="4" class="op" fill="var(--rose)"/><text x="240" y="69">MoE</text>
 <rect x="169" y="125" width="142" height="31" rx="4" class="op" fill="var(--sun)"/><text x="240" y="147">MSA v2</text>
 <a href="#moe" aria-label="查看 MoE">
@@ -620,53 +703,22 @@ html:has(dialog[open]) { overflow:hidden }
 <path class="flow" d="M233 482V470H354V457"/><text class="dim" text-anchor="start" x="44" y="493">[T, D]</text><circle cx="233" cy="470" r="3" fill="#23211e"/>
 <a class="operator" aria-label="RMSNorm" href="#mainbranch" data-detail="mpre" aria-haspopup="dialog">
 <rect x="145" y="482" width="176" height="34" fill="#f2f0eb" rx="5"/><text x="233" y="505.5" class="opname" text-anchor="middle">RMSNorm</text></a>
-<path class="flow" d="M233 550V516"/><text x="244" y="540" class="dim" text-anchor="start">[T, D]</text><text x="221" y="540" class="var" text-anchor="end">x<tspan baseline-shift="sub" font-size="13">n</tspan></text></svg></figure></section><section tabindex="-1" id="moe"><article>
-<div class="kicker" data-n="06">Experts</div><h2>MoE</h2><p>文本 token 各自选择 4 位路由专家。视觉块内，由每位专家选择 token。两种模态都经过共享专家。</p><div class="notes">
-<div class="key"><b>E</b><span>路由专家数 384</span></div>
-<div class="key"><b>k</b><span>每个文本 token 选 4 位</span></div>
-<div class="key"><b>D</b><span>隐藏维度 7,168</span></div>
-</div><div class="jump"><button type="button" data-detail="module-moe">模块参数</button><a href="#head">LM Head ↓</a></div></article>
-<figure><svg viewBox="0 0 480 256" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="MoE" font-size="19" text-anchor="middle">
-<text x="115" y="28">Token Choice</text><text x="365" y="28">Expert Choice</text>
-<g transform="translate(0,0)"><text x="124" y="64" class="sm">Experts</text>
-<text transform="translate(20 151)rotate(-90)" class="sm">Text tokens</text>
-<rect x="44" y="76" width="25" height="25" rx="1.2" fill="#fffdfa" stroke="#8d8273" stroke-width=".6"/>
-<rect x="71" y="76" width="25" height="25" rx="1.2" fill="#fffdfa" stroke="#8d8273" stroke-width=".6"/>
-<rect x="98" y="76" width="25" height="25" rx="1.2" fill="#ed9285" stroke="#8d8273" stroke-width=".6"/>
-<rect x="125" y="76" width="25" height="25" rx="1.2" fill="#fffdfa" stroke="#8d8273" stroke-width=".6"/>
-<rect x="152" y="76" width="25" height="25" rx="1.2" fill="#fffdfa" stroke="#8d8273" stroke-width=".6"/>
-<rect x="179" y="76" width="25" height="25" rx="1.2" fill="#fffdfa" stroke="#8d8273" stroke-width=".6"/>
-<rect x="44" y="103" width="25" height="25" rx="1.2" fill="#fffdfa" stroke="#8d8273" stroke-width=".6"/>
-<rect x="71" y="103" width="25" height="25" rx="1.2" fill="#ed9285" stroke="#8d8273" stroke-width=".6"/>
-<rect x="98" y="103" width="25" height="25" rx="1.2" fill="#fffdfa" stroke="#8d8273" stroke-width=".6"/>
-<rect x="125" y="103" width="25" height="25" rx="1.2" fill="#fffdfa" stroke="#8d8273" stroke-width=".6"/>
-<rect x="152" y="103" width="25" height="25" rx="1.2" fill="#fffdfa" stroke="#8d8273" stroke-width=".6"/>
-<rect x="179" y="103" width="25" height="25" rx="1.2" fill="#fffdfa" stroke="#8d8273" stroke-width=".6"/>
-<rect x="44" y="130" width="25" height="25" rx="1.2" fill="#fffdfa" stroke="#8d8273" stroke-width=".6"/>
-<rect x="71" y="130" width="25" height="25" rx="1.2" fill="#fffdfa" stroke="#8d8273" stroke-width=".6"/>
-<rect x="98" y="130" width="25" height="25" rx="1.2" fill="#fffdfa" stroke="#8d8273" stroke-width=".6"/>
-<rect x="125" y="130" width="25" height="25" rx="1.2" fill="#fffdfa" stroke="#8d8273" stroke-width=".6"/>
-<rect x="152" y="130" width="25" height="25" rx="1.2" fill="#ed9285" stroke="#8d8273" stroke-width=".6"/>
-<rect x="179" y="130" width="25" height="25" rx="1.2" fill="#fffdfa" stroke="#8d8273" stroke-width=".6"/>
-<rect x="44" y="157" width="25" height="25" rx="1.2" fill="#fffdfa" stroke="#8d8273" stroke-width=".6"/>
-<rect x="71" y="157" width="25" height="25" rx="1.2" fill="#fffdfa" stroke="#8d8273" stroke-width=".6"/>
-<rect x="98" y="157" width="25" height="25" rx="1.2" fill="#fffdfa" stroke="#8d8273" stroke-width=".6"/>
-<rect x="125" y="157" width="25" height="25" rx="1.2" fill="#ed9285" stroke="#8d8273" stroke-width=".6"/>
-<rect x="152" y="157" width="25" height="25" rx="1.2" fill="#fffdfa" stroke="#8d8273" stroke-width=".6"/>
-<rect x="179" y="157" width="25" height="25" rx="1.2" fill="#fffdfa" stroke="#8d8273" stroke-width=".6"/>
-<rect x="44" y="184" width="25" height="25" rx="1.2" fill="#fffdfa" stroke="#8d8273" stroke-width=".6"/>
-<rect x="71" y="184" width="25" height="25" rx="1.2" fill="#fffdfa" stroke="#8d8273" stroke-width=".6"/>
-<rect x="98" y="184" width="25" height="25" rx="1.2" fill="#fffdfa" stroke="#8d8273" stroke-width=".6"/>
-<rect x="125" y="184" width="25" height="25" rx="1.2" fill="#fffdfa" stroke="#8d8273" stroke-width=".6"/>
-<rect x="152" y="184" width="25" height="25" rx="1.2" fill="#fffdfa" stroke="#8d8273" stroke-width=".6"/>
-<rect x="179" y="184" width="25" height="25" rx="1.2" fill="#ed9285" stroke="#8d8273" stroke-width=".6"/>
-<rect x="44" y="211" width="25" height="25" rx="1.2" fill="#fffdfa" stroke="#8d8273" stroke-width=".6"/>
-<rect x="71" y="211" width="25" height="25" rx="1.2" fill="#fffdfa" stroke="#8d8273" stroke-width=".6"/>
-<rect x="98" y="211" width="25" height="25" rx="1.2" fill="#ed9285" stroke="#8d8273" stroke-width=".6"/>
-<rect x="125" y="211" width="25" height="25" rx="1.2" fill="#fffdfa" stroke="#8d8273" stroke-width=".6"/>
-<rect x="152" y="211" width="25" height="25" rx="1.2" fill="#fffdfa" stroke="#8d8273" stroke-width=".6"/>
-<rect x="179" y="211" width="25" height="25" rx="1.2" fill="#fffdfa" stroke="#8d8273" stroke-width=".6"/>
-<rect x="42" y="128" width="164" height="29" fill="none" stroke="#211e19" stroke-width="2.3" rx="3"/></g><g transform="translate(250,0)"><text x="124" y="64" class="sm">Experts</text>
+<path class="flow" d="M233 550V516"/><text x="244" y="540" class="dim" text-anchor="start">[T, D]</text><text x="221" y="540" class="var" text-anchor="end">x<tspan baseline-shift="sub" font-size="13">n</tspan></text></svg></figure></section><section tabindex="-1" id="moe">
+  <article>
+    <div class="kicker" data-n="06">Experts</div>
+    <h2>MoE</h2>
+    <p></p>
+    <div class="notes"></div>
+    <div class="jump">
+      <button type="button" data-open="vision" hidden>视觉块 Expert Choice →</button>
+      <button type="button" data-detail="module-moe">模块参数</button>
+      <a href="#head">LM Head ↓</a>
+    </div>
+  </article>
+  <figure id="moe-art"></figure>
+  <template id="expert-choice">
+    <svg viewBox="0 40 230 210" role="group" aria-label="视觉块内由每位专家选择 Token，竖框标出一位专家">
+      <g transform="translate(0,0)"><text x="124" y="64" class="sm">Experts</text>
 <text transform="translate(20 151)rotate(-90)" class="sm">Visual tokens</text>
 <rect x="44" y="76" width="25" height="25" rx="1.2" fill="#fffdfa" stroke="#8d8273" stroke-width=".6"/>
 <rect x="71" y="76" width="25" height="25" rx="1.2" fill="#fffdfa" stroke="#8d8273" stroke-width=".6"/>
@@ -704,8 +756,10 @@ html:has(dialog[open]) { overflow:hidden }
 <rect x="125" y="211" width="25" height="25" rx="1.2" fill="#fffdfa" stroke="#8d8273" stroke-width=".6"/>
 <rect x="152" y="211" width="25" height="25" rx="1.2" fill="#fffdfa" stroke="#8d8273" stroke-width=".6"/>
 <rect x="179" y="211" width="25" height="25" rx="1.2" fill="#ed9285" stroke="#8d8273" stroke-width=".6"/>
-<rect x="96" y="74" width="29" height="164" fill="none" stroke="#211e19" stroke-width="2.3" rx="3"/></g><a href="#moe" data-detail="module-moe" aria-haspopup="dialog" aria-label="模块参数">
-<rect class="hit" x="40" y="73" width="418" height="166" rx="4"/></a></svg><figcaption>横框标出一个文本 token，竖框标出一个专家。格数仅作示意。</figcaption></figure></section>
+<rect x="96" y="74" width="29" height="164" fill="none" stroke="#211e19" stroke-width="2.3" rx="3"/></g>
+    </svg>
+  </template>
+</section>
 <section tabindex="-1" id="head"><article>
 <div class="kicker" data-n="07">Output</div><h2>LM Head</h2><p>每个位置有一个 7,168 维的隐藏向量。经 RMSNorm 和线性投影后，每个候选 token 得到一个分数。</p><div class="notes">
 <div class="key"><b>T</b><span>序列长度</span></div>
@@ -789,6 +843,7 @@ html:has(dialog[open]) { overflow:hidden }
 <text x="240" y="320" class="tag">[T, D]</text><a href="#head" data-detail="module-head" aria-haspopup="dialog" aria-label="模块参数">
 <rect class="hit" x="140" y="150" width="200" height="38" rx="4"/></a></svg><figcaption>全序列投影示意，行数不变，列数由 D 变为 V。</figcaption></figure></section>
 </main>
+<aside id="tip" role="tooltip" hidden></aside>
 <aside class="bus-tooltip" id="bus-tooltip" role="tooltip" hidden>
   <div class="tt-head">
     <code class="tt-symbol" id="tt-symbol"></code>
@@ -1030,6 +1085,7 @@ function hideTooltip() {
 }
 
 function showTooltip(tag, info) {
+  moeExplorer.hide();
   hideTooltip();
   activeTag = tag;
   tag.classList.add("active");
@@ -1083,6 +1139,243 @@ document.addEventListener("pointerdown", e => {
   if (!e.target.closest("[data-bus]")) hideTooltip();
 });
 window.addEventListener("resize", hideTooltip);
+
+const moeExplorer = (() => {
+const defs='<defs><marker id="arr" markerWidth="7" markerHeight="7" viewBox="0 0 8 8" refX="7" refY="4" orient="auto"><path fill="#463b33" d="M0 0 8 4 0 8Z"/></marker><marker id="ctr" markerWidth="7" markerHeight="7" viewBox="0 0 8 8" refX="7" refY="4" orient="auto"><path fill="#b63a25" d="M0 0 8 4 0 8Z"/></marker></defs>';
+const text=(x,y,s,c='shape',a='middle')=>'<text x="'+x+'" y="'+y+'" class="'+c+'" style="text-anchor:'+a+'">'+s+'</text>';
+const path=(d,c='')=>'<path class="wire '+c+'" d="'+d+'"/>';
+const dot=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="3" fill="#39312b"/>';
+const plus=(x,y,op='+')=>'<g role="button" tabindex="0" aria-expanded="false" aria-label="'+(op==='+'?'逐元素加法':'逐元素乘法')+'，查看说明" data-tip="'+(op==='+'?'sum':'mul')+'" transform="translate('+x+' '+y+')"><circle r="25" fill="transparent"/><circle class="hair" r="17"/><circle class="opFace" r="13" fill="#faf8ef" stroke="#332c26" stroke-width="1.6"/><path d="M-7 0H7 M0 -7V7" transform="rotate('+(op==='+'?0:45)+')" stroke="#332c26" stroke-width="1.6"/></g>';
+function proj(cx,y,name){
+ const down=name==='Down',size=down?'5120 → 7168':'7168 → 5120', key=name.toLowerCase();
+ return '<g role="button" tabindex="0" data-tip="'+key+'" aria-expanded="false" aria-label="'+name+' '+size+'，查看说明"><rect x="'+(cx-74)+'" y="'+y+'" width="148" height="54" rx="7" fill="#f1ede0" stroke="#978975" stroke-width="1.2"/>'+text(cx,y+21,name,'serif')+text(cx,y+42,size,'size')+'</g>';
+}
+const io=(y,name,shape)=>text(200,y,name+'  '+shape,'io');
+function block(cx,y,w,h,name,sub='',link='',warm=false){
+const x=cx-w/2, label=link?' class="pick" tabindex="0" role="button" aria-label="展开 '+name+'" data-open="'+link+'"':'';
+return '<g'+label+'><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="7" fill="'+(warm?'#ffdfd3':'#f1ede0')+'" stroke="'+(warm?'#bd6148':'#978975')+'" stroke-width="1.2"/>'+
+text(cx,y+h/2+(sub?-4:6),name,'serif')+(sub?text(cx,y+h/2+19,sub,'hint'):'')+
+(link?'<path class="more" transform="translate('+(x+w-18)+' '+(y+10)+')" d="M0 8 8 0M1 0H8V7"/>':'')+'</g>';
+}
+function diagram(h,label,items){
+return '<svg viewBox="0 0 400 '+h+'" role="group" aria-label="'+label+'">'+defs+items.join('')+'</svg>';
+}
+const home=()=>diagram(280,'MoE 的两条并行分支',[
+io(22,'X','[T, D]'),
+path('M200 33V51','thin'),dot(200,51),path('M200 51H98V83'),path('M200 51H302V83'),
+block(98,84,174,66,'Shared FFN','始终执行','shared'),
+block(302,84,174,66,'Routed FFNs','文本 384 选 4','routed',true),
+path('M98 150V206H186'),path('M302 150V206H214'),
+text(109,181,'[T, D]','shape','start'),text(291,181,'[T, D]','shape','end'),
+plus(200,206),path('M200 219V247'),io(269,'Y','[T, D]')
+]);
+const routed=()=>diagram(344,'路由分支的输入、专家编号和权重',[
+io(18,'X','[T, D]'),path('M200 29V61'),dot(200,41),path('M200 41H34V178H116'),
+text(45,130,'X','math','start'),
+block(200,62,166,43,'Router','','router',true),
+path('M200 105V155','ctrl'),text(212,135,'ID [T, 4]','choice','start'),
+path('M283 84H364V274H284','ctrl'),
+text(354,214,'权重','choice','end'),text(354,237,'[T, 4]','choice','end'),
+block(200,156,166,44,'4 × FFN','','expert'),
+path('M200 200V251'),text(188,231,'[T, 4, D]','shape','end'),
+'<g role="button" tabindex="0" data-tip="weighted" aria-expanded="false" aria-label="加权求和，查看说明">'+block(200,252,166,44,'Weighted Sum')+'</g>',
+path('M200 296V318'),io(339,'R','[T, D]')
+]);
+function expert(shared){
+ const n=shared?'T':'N';
+ return diagram(362,'单个 SwiGLU 专家',[
+ io(19,'X','['+n+', D]'),path('M200 29V43','thin'),dot(200,43),path('M200 43H105V62'),path('M200 43H295V62'),
+ proj(105,63,'Gate'),proj(295,63,'Up'),
+ path('M105 117V148'),text(117,137,'['+n+', F]','shape','start'),
+ '<g data-tip="silu" tabindex="0" role="button" aria-label="SiLU 激活函数，查看说明" aria-expanded="false">'+block(105,149,102,34,'SiLU','',null,true)+'</g>',
+ path('M105 183V208H186'),path('M295 117V208H214'),text(306,158,'['+n+', F]','shape','start'),
+ path('M200 221V258'),text(213,245,'['+n+', F]','shape','start'),plus(200,208,'*'),
+ proj(200,259,'Down'),path('M200 313V339'),io(356,'Y','['+n+', D]')
+ ]);
+}
+const router=()=>{
+ const ids=[7,18,42,63,108,150,231,319], sel=[[18,42,150,319],[7,42,108,231],[7,63,108,231]];
+ const a=[text(216,24,'路由专家编号','hint')];
+ ids.forEach((id,j)=>a.push(text(69+42*j,58,id)));
+ sel.forEach((row,i)=>{
+  a.push(text(24,88+43*i,'x'+'₁₂₃'[i],'math'));
+  ids.forEach((id,j)=>{
+   const on=row.includes(id),x=50+42*j,y=63+43*i;
+   a.push('<rect x="'+x+'" y="'+y+'" rx="3" width="38" height="38" fill="'+(on?'#ffd6c7':'#f2eee3')+'" stroke="'+(on?'#c76349':'#e0d8c8')+'"/>');
+   if(on)a.push('<circle cx="'+(x+19)+'" cy="'+(y+19)+'" r="5.5" fill="#b53721"/>')
+  });
+ });
+ a.push(text(215,219,'仅展示这 3 行选中的 8 列','hint'),text(200,268,'ID [T, 4]　权重 [T, 4]','io'));
+ return diagram(286,'三行示意，每行选中四个路由专家',a);
+};
+const section = document.getElementById("moe");
+const art = document.getElementById("moe-art");
+const tip = document.getElementById("tip");
+const views = {
+  home: ["MoE", "两条分支接收相同的输入。路由分支先加权求和，再与共享分支逐元素相加。",
+    [["T","输入 Token 数"],["D","主干维度 7,168"],["E","路由专家数 384"]], home],
+  shared: ["Shared FFN", "共享专家逐行处理全部 Token。",
+    [["T","输入行数"],["D","主干维度 7,168"],["F","FFN 中间维度 5,120"]], () => expert(true)],
+  routed: ["Routed FFNs", "每个文本 Token 的完整向量送入 4 个专家，输出按路由权重求和。",
+    [["T","文本 Token 数"],["D","主干维度 7,168"],["k","每行选 4 位专家"]], routed],
+  expert: ["Expert FFN", "各专家参数独立，只处理分给自己的行。",
+    [["N","该专家收到的行数"],["D","主干维度 7,168"],["F","FFN 中间维度 5,120"]], () => expert(false)],
+  router: ["Router", "文本采用 Token Choice。每行代表一个 Token，圆点标出选中的 4 个专家。",
+    [["T","示例取 3"],["E","路由专家数 384"],["k","每行选 4 位专家"]], router],
+  vision: ["Expert Choice", "视觉块内，由每位专家选择 Token。竖框标出一位专家，格数仅作示意。",
+    [["B","连续视觉 Token 块"],["E","路由专家数 384"],["N","该专家收到的行数"]], () => document.getElementById("expert-choice").innerHTML]
+};
+const parents = {shared:"home", routed:"home", router:"routed", expert:"routed", vision:"router"};
+let view, target = null, locked = false, fading;
+function getHelp(name){
+ const n=view==='expert'?'N':'T',f='['+n+', F]',d='['+n+', D]';
+ return {
+  attnAdd:['⊕　注意力残差相加','本层输入与 MSA v2 的输出逐元素相加，得到送入前馈网络的状态。','[T, D] + [T, D] → [T, D]','[2,3] + [4,5] = [6,8]'],
+  ffnAdd:['⊕　前馈残差相加','注意力残差相加后的状态与 MoE 输出逐元素相加，得到下一层输入。','[T, D] + [T, D] → [T, D]','[2,3] + [4,5] = [6,8]'],
+  sum:['⊕　逐元素相加','共享 FFN 的输出与路由分支的加权和，在相同位置上相加。','[T, D] + [T, D] → [T, D]','[2,3] + [4,5] = [6,8]'],
+  mul:['⊗　逐元素相乘','SiLU 和 Up 的输出按位置相乘，每行仍有 5120 个数。',f+' × '+f+' → '+f,'[2,3] × [4,5] = [8,15]'],
+  up:['Up　内容投影','把每行的 7168 个数映射成 5120 个特征，交给门控分支逐个调节。',d+' → '+f],
+  gate:['Gate　门控投影','与 Up 读取同一行，用另一组权重计算 5120 个门控值，再经过 SiLU。',d+' → '+f],
+  silu:['SiLU　激活函数','对 Gate 的每个输出值 z 计算 z × sigmoid(z)，得到乘在 Up 上的系数。',f+' → '+f],
+  down:['Down　输出投影','把相乘后的 5120 个特征映射回主干的 7168 维，便于和其他分支相加。',f+' → '+d],
+  weighted:['加权求和','每个文本 Token 的 4 个专家输出分别乘以对应权重，再逐元素相加。','[T, 4, D] 与 [T, 4] → [T, D]']
+ }[name]
+}
+function position() {
+  if (!target || tip.hidden) return;
+  const r = target.getBoundingClientRect();
+  const top = document.querySelector("nav").getBoundingClientRect().bottom + 8;
+  if (r.bottom <= top || r.top >= innerHeight) { hide(); return; }
+  const chapter = target.closest("section");
+  const title = chapter.querySelector("h2").getBoundingClientRect();
+  const jump = chapter.querySelector(".jump").getBoundingClientRect();
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  // Desktop cards temporarily occupy the explanation column, never the diagram.
+  const beside = innerWidth > 760 && title.width >= w && title.bottom + 12 >= top
+    && title.bottom + h + 12 <= Math.min(jump.top, innerHeight - 8);
+  const bottom = chapter.querySelector("figure").getBoundingClientRect().bottom + 8;
+  const below = innerWidth <= 760 && bottom + h <= Math.min(jump.top - 2, innerHeight - 8);
+  chapter.classList.toggle("showhelp", beside || below);
+  let x = title.left, y = title.bottom + 12;
+  if (below) {
+    x = (innerWidth - w) / 2;
+    y = bottom;
+  } else if (!beside) {
+    x = r.left + (r.width - w) / 2;
+    y = r.top >= top + h + 10 ? r.top - h - 10 : r.bottom + 10;
+    if (r.right + w + 20 <= innerWidth || r.left >= w + 20) {
+      x = r.right + w + 20 <= innerWidth ? r.right + 10 : r.left - w - 10;
+      y = r.top + (r.height - h) / 2;
+    }
+  }
+  tip.style.left = Math.max(8, Math.min(x, innerWidth - w - 8)) + "px";
+  tip.style.top = Math.max(top, Math.min(y, innerHeight - h - 8)) + "px";
+}
+function hide(){
+ clearTimeout(fading);
+ if(target){target.classList.remove('lit');target.removeAttribute('aria-describedby');target.setAttribute('aria-expanded','false')}
+ target=null;locked=false;tip.hidden=true;document.querySelector('.showhelp')?.classList.remove('showhelp');
+}
+function show(el,hold=false){
+ if(!el)return;
+ hideTooltip();hide();target=el;locked=hold;const [title,info,shapes,example]=getHelp(el.dataset.tip);
+ tip.innerHTML='<strong>'+title+'</strong><span>'+info+'</span><code>'+shapes+'</code>'+(example?'<samp>'+example+'</samp>':'');
+ tip.hidden=false;el.classList.add('lit');el.setAttribute('aria-describedby','tip');el.setAttribute('aria-expanded','true');position();
+}
+function leave(){
+ clearTimeout(fading);
+ if(!locked)fading=setTimeout(()=>{if(!locked)hide()},190)
+}
+function toggle(el){if(locked&&target===el)hide();else show(el,true)}
+function wireHelp(root){
+ root.querySelectorAll('[data-tip]').forEach(el=>{
+  el.addEventListener('pointermove',ev=>{if(target===el)clearTimeout(fading);else if(ev.pointerType!=='touch'&&!locked)show(el)});
+  el.addEventListener('pointerleave',ev=>{if(ev.pointerType!=='touch'&&target===el)leave()});
+  el.addEventListener('focus',()=>{show(el)});
+  el.addEventListener('blur',()=>{if(target===el)hide()});
+  el.addEventListener('click',ev=>{ev.stopPropagation();toggle(el)});
+  el.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();ev.stopPropagation();toggle(el)}});
+ })
+}
+tip.addEventListener('pointerenter',()=>clearTimeout(fading));
+tip.addEventListener('pointerleave',leave);
+document.addEventListener('pointerdown',ev=>{if(!ev.target.closest('[data-tip],#tip'))hide()},true);
+window.addEventListener('resize',position);
+window.addEventListener('scroll',position,{passive:true});
+
+function draw(next) {
+  hide();
+  view = next;
+  section.dataset.view = view;
+  const parent = parents[view];
+  const [title, desc, dims, picture] = views[view];
+  const kicker = section.querySelector(".kicker");
+  kicker.classList.toggle("sub", Boolean(parent));
+  kicker.innerHTML = parent ? '<button type="button" data-back>← ' + views[parent][0] + '</button>' : "Experts";
+  const heading = section.querySelector("h2");
+  heading.classList.toggle("small", title.length > 7);
+  heading.textContent = title;
+  section.querySelector("p").textContent = desc;
+  section.querySelector(".notes").innerHTML = dims.map(([sym, val]) =>
+    '<div class="key"><b>' + sym + '</b><span>' + val + '</span></div>').join("");
+  section.querySelector('[data-open="vision"]').hidden = view !== "router";
+  art.innerHTML = picture();
+  wireHelp(art);
+}
+function openView(next) {
+  // Remember the exact reading position even when a different chapter owns the fragment.
+  history.replaceState({...history.state, moeTop:scrollY}, "", location.href);
+  history.pushState({moe:next, moeTop:scrollY}, "", "#moe");
+  draw(next);
+  section.querySelector("[data-back]").focus({preventScroll:true});
+}
+section.addEventListener("click", event => {
+  const node = event.target.closest("[data-open]");
+  if (node) openView(node.dataset.open);
+  else if (event.target.closest("[data-back]")) history.back();
+});
+art.addEventListener("keydown", event => {
+  if (event.target.matches("[data-open]") && (event.key === "Enter" || event.key === " ")) {
+    event.preventDefault();
+    openView(event.target.dataset.open);
+  }
+});
+// A fresh jump to the same fragment must also reopen the two-branch overview.
+document.addEventListener("click", event => {
+  if (view === "home" || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey ||
+      !event.target.closest('a[href="#moe"]')) return;
+  event.preventDefault();
+  history.pushState(null, "", "#moe");
+  draw("home");
+  section.scrollIntoView();
+  section.focus({preventScroll:true});
+});
+window.addEventListener("popstate", event => {
+  hide();
+  if (event.state?.detail) return;
+  const next = event.state?.moe || "home";
+  if (view === next) return;
+  const previous = view, top = event.state?.moeTop;
+  draw(next);
+  if (top != null) requestAnimationFrame(() => {
+    if (view !== next) return;
+    window.scrollTo(0, top);
+    const selector = parents[previous] === next ? '[data-open="' + previous + '"]' : "[data-back]";
+    section.querySelector(selector)?.focus({preventScroll:true});
+  });
+});
+wireHelp(document.getElementById("svg-decoder"));
+draw(history.state?.moe || "home");
+return {
+  hide,
+  escape(chapter) {
+    if (target) hide();
+    else if (chapter === "moe" && view !== "home") history.back();
+    else return false;
+    return true;
+  }
+};
+})();
 
 const nav = [...document.querySelectorAll("nav a")];
 const chapters = [...document.querySelectorAll("main > section")];
@@ -1143,6 +1436,7 @@ function miniFlow(labels) {
   return `<svg viewBox="0 0 440 77" font-size="17"><path class="flow" d="M128 38H158"/><path class="flow" d="M282 38H312"/>${cells.join("")}</svg>`;
 }
 function present(key) {
+  moeExplorer.hide();
   hideTooltip();
   dialogScroll = scrollY;
   const moduleId = key.startsWith("module-") && moduleIds[key.slice(7)];
@@ -1200,6 +1494,7 @@ document.addEventListener("keydown", event => {
     return;
   }
   trackChapter();
+  if (moeExplorer.escape(current)) return;
   const id = parent[current] || "overview";
   const section = document.getElementById(id);
   if (location.hash !== "#" + id) location.hash = id;
